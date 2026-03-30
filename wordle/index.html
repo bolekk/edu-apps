@@ -196,7 +196,7 @@
         }
 
         .tile.flip .tile-inner {
-            animation: flip 0.5s ease forwards;
+            animation: flip 0.3s ease forwards;
         }
 
         @keyframes flip {
@@ -415,6 +415,7 @@ document.getElementById('menu-btn').addEventListener('click', showLevelScreen);
 
 document.getElementById('give-up-btn').addEventListener('click', () => {
     if (gameOver) return;
+    if (!confirm('Are you sure you want to give up?')) return;
     gameOver = true;
     showEndBanner(false);
 });
@@ -477,7 +478,7 @@ function revealRow(row, colors) {
     return new Promise(resolve => {
         for (let c = 0; c < COLS; c++) {
             const tile = getTile(row, c);
-            const delay = c * 300;
+            const delay = c * 150;
 
             setTimeout(() => {
                 tile.classList.add('flip');
@@ -485,10 +486,10 @@ function revealRow(row, colors) {
                 // At the midpoint of the flip, apply the color
                 setTimeout(() => {
                     tile.classList.add(colors[c]);
-                }, delay + 250);
+                }, delay + 150);
 
                 if (c === COLS - 1) {
-                    setTimeout(resolve, delay + 600);
+                    setTimeout(resolve, delay + 350);
                 }
             }, delay);
         }
@@ -519,7 +520,7 @@ function bounceRow(row) {
 const KB_ROWS = [
     ['Q','W','E','R','T','Y','U','I','O','P'],
     ['A','S','D','F','G','H','J','K','L'],
-    ['Enter','Z','X','C','V','B','N','M','⌫'],
+    ['⌫','Z','X','C','V','B','N','M','Enter'],
 ];
 
 function buildKeyboard() {
@@ -671,7 +672,7 @@ function showEndBanner(won) {
     document.getElementById('give-up-area').hidden = true;
     endMessage.className = won ? 'win' : 'lose';
     endMessage.textContent = won
-        ? `You got it in ${currentRow}!`
+        ? `You got it in ${currentRow + 1}!`
         : `The word was ${targetWord.toUpperCase()}`;
 }
 
