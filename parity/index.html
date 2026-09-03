@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odd or Even?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside id="ui-panel">
+        <a href="../index.html" class="back-link">← Home</a>
+        <h1 class="app-title">Odd or Even?</h1>
+
+        <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="single">One number</button>
+            <button class="mode-tab" data-mode="sum">Add two</button>
+        </div>
+
+        <div id="single-controls">
+            <div class="section">
+                <div class="section-label">How many?</div>
+                <div class="count-control">
+                    <button class="adjust-btn" id="count-down">−</button>
+                    <span class="count-number" id="count-display">10</span>
+                    <button class="adjust-btn" id="count-up">+</button>
+                </div>
+                <div class="quick-row" id="quick-row"></div>
+            </div>
+        </div>
+
+        <div id="sum-controls" hidden>
+            <div class="section">
+                <div class="section-label">First group</div>
+                <div class="count-control group-a">
+                    <button class="adjust-btn" id="a-down">−</button>
+                    <span class="count-number" id="a-display">6</span>
+                    <button class="adjust-btn" id="a-up">+</button>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-label">Second group</div>
+                <div class="count-control group-b">
+                    <button class="adjust-btn" id="b-down">−</button>
+                    <span class="count-number" id="b-display">5</span>
+                    <button class="adjust-btn" id="b-up">+</button>
+                </div>
+            </div>
+            <div class="equation" id="equation">6 + 5 = 11</div>
+        </div>
+
+        <button class="pair-btn" id="action-btn">Pair them up!</button>
+
+        <div class="section">
+            <div class="section-label">Pick a friend</div>
+            <div class="emoji-row" id="emoji-row"></div>
+        </div>
+
+        <div class="hint" id="hint"></div>
+    </aside>
+
+    <main id="viz-area">
+        <div id="stage">
+            <div class="band-label" id="band-a" hidden></div>
+            <div class="band-label" id="band-b" hidden></div>
+        </div>
+        <div id="verdict">
+            <div id="verdict-word">Let's find out!</div>
+            <div id="verdict-sum">Press “Pair them up!”</div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
