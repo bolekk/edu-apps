@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coins &amp; Stairs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside id="ui-panel">
+        <a href="../index.html" class="back-link">← Home</a>
+        <h1 class="app-title">Coins &amp; Stairs</h1>
+
+        <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="purse">Purse</button>
+            <button class="mode-tab" data-mode="stairs">Stairs</button>
+        </div>
+
+        <div class="section">
+            <div class="section-label" id="size-label">Pay exactly</div>
+            <div class="count-control">
+                <button class="adjust-btn" id="size-down">−</button>
+                <span class="count-number" id="size-display">12</span>
+                <button class="adjust-btn" id="size-up">+</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label" id="parts-label">Coins you may use</div>
+            <div class="chip-row" id="parts-row"></div>
+        </div>
+
+        <div class="section">
+            <div class="section-label" id="add-label">Add a coin</div>
+            <div class="add-row" id="add-row"></div>
+            <button class="ghost-btn" id="undo-btn">↩ Take one back</button>
+            <button class="ghost-btn" id="clear-btn">Empty the purse</button>
+        </div>
+
+        <div class="section" id="numbers-section" hidden>
+            <div class="section-label">Ways to reach each stair</div>
+            <button class="main-btn" id="reveal-btn">Fill in next number</button>
+            <button class="ghost-btn" id="fill-all-btn">Fill in all</button>
+            <button class="ghost-btn" id="clear-nums-btn">Clear numbers</button>
+        </div>
+
+        <div class="hint" id="hint"></div>
+    </aside>
+
+    <main id="viz-area">
+        <div id="stage">
+            <div id="purse-view">
+                <div id="meter">
+                    <div id="meter-fill"></div>
+                </div>
+                <div id="meter-text">0 of 12</div>
+                <div id="tray"></div>
+                <div id="tray-empty">Tap a coin to drop it in the purse.</div>
+            </div>
+            <svg id="stairs-view" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" hidden></svg>
+        </div>
+
+        <div id="verdict">
+            <div id="verdict-word">Make 12!</div>
+            <div id="verdict-sub">Which coins add up to exactly 12?</div>
+        </div>
+
+        <div class="found-wrap">
+            <div class="found-label" id="found-label">Ways you found</div>
+            <div id="found-strip"></div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Paths</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside id="ui-panel">
+        <a href="../index.html" class="back-link">← Home</a>
+        <h1 class="app-title">Grid Paths</h1>
+
+        <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="walk">Walk</button>
+            <button class="mode-tab" data-mode="count">Count</button>
+            <button class="mode-tab" data-mode="rocks">Rocks</button>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Streets across</div>
+            <div class="count-control size-x">
+                <button class="adjust-btn" id="cols-down">−</button>
+                <span class="count-number" id="cols-display">3</span>
+                <button class="adjust-btn" id="cols-up">+</button>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-label">Streets down</div>
+            <div class="count-control size-y">
+                <button class="adjust-btn" id="rows-down">−</button>
+                <span class="count-number" id="rows-display">2</span>
+                <button class="adjust-btn" id="rows-up">+</button>
+            </div>
+        </div>
+
+        <div id="walk-controls">
+            <div class="section">
+                <div class="section-label">Move the robot</div>
+                <div class="move-row">
+                    <button class="move-btn" id="go-right">➡️</button>
+                    <button class="move-btn" id="go-down">⬇️</button>
+                </div>
+                <button class="ghost-btn" id="undo-btn">↩ Step back</button>
+            </div>
+        </div>
+
+        <div id="count-controls" hidden>
+            <div class="section">
+                <button class="main-btn" id="reveal-btn">Fill in next number</button>
+                <button class="ghost-btn" id="fill-all-btn">Fill in all</button>
+                <button class="ghost-btn" id="clear-nums-btn">Clear numbers</button>
+            </div>
+        </div>
+
+        <div id="rocks-controls" hidden>
+            <div class="section">
+                <button class="ghost-btn" id="clear-rocks-btn">Clear all rocks</button>
+            </div>
+        </div>
+
+        <div class="hint" id="hint"></div>
+    </aside>
+
+    <main id="viz-area">
+        <div id="stage">
+            <svg id="board" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <div id="verdict">
+            <div id="verdict-word">Let's find a way!</div>
+            <div id="verdict-sub">Walk the robot to the treasure.</div>
+        </div>
+
+        <div id="found-wrap" class="found-wrap">
+            <div class="found-label" id="found-label">Ways you found</div>
+            <div id="found-strip"></div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
