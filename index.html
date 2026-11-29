@@ -7,17 +7,18 @@
     <title>Educational Apps For Kids</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-primary: #f8fafc;
-            --text-secondary: #94a3b8;
-            --accent-primary: #38bdf8;
-            --accent-hover: #0ea5e9;
-            --card-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            --card-hover-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            --bg: #131518;
+            --surface: rgba(255, 255, 255, 0.04);
+            --surface-hover: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --text-faint: #64748b;
+            --radius: 20px;
         }
 
         *,
@@ -26,340 +27,580 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: 'Outfit', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            padding: 2rem;
-            box-sizing: border-box;
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 96px;
         }
 
-        header {
+        body {
+            font-family: 'Outfit', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Ambient background: soft top glow + faint dot grid */
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+            background: radial-gradient(ellipse 70% 45% at 50% -10%, rgba(255, 255, 255, 0.09), transparent 70%);
+        }
+
+        .bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+            background-size: 28px 28px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 100%);
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 1.5rem 5rem;
+        }
+
+        /* Hero */
+        header.hero {
             text-align: center;
-            margin-bottom: 3rem;
-            animation: fadeInDown 0.8s ease-out;
+            padding: 5rem 0 2.5rem;
+            animation: rise 0.8s cubic-bezier(.2, .8, .2, 1) both;
         }
 
         h1 {
-            font-size: 3rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #60a5fa, #c084fc);
-            background-clip: text;
+            font-size: clamp(2.4rem, 6vw, 4.25rem);
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.035em;
+            margin: 0 0 1rem;
+        }
+
+        h1 .grad {
+            background: linear-gradient(100deg, #38bdf8 0%, #60a5fa 25%, #4ade80 55%, #facc15 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        p.subtitle {
-            color: var(--text-secondary);
-            font-size: 1.2rem;
+        .subtitle {
+            color: var(--text-muted);
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: 300;
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.6;
         }
 
-        .categories {
-            width: 100%;
-            max-width: 1200px;
+        /* Sticky toolbar: category pills */
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            margin: 0 -1.5rem 2.5rem;
+            padding: 1rem 1.5rem;
             display: flex;
-            flex-direction: column;
-            gap: 3rem;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s, background 0.3s;
+            animation: rise 0.8s 0.1s cubic-bezier(.2, .8, .2, 1) both;
         }
 
+        .toolbar.stuck {
+            border-bottom-color: var(--border);
+            background: rgba(19, 21, 24, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .pills {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.95rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .pill::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--c);
+        }
+
+        .pill:hover,
+        .pill.active {
+            color: var(--text);
+            border-color: color-mix(in srgb, var(--c) 50%, transparent);
+            background: color-mix(in srgb, var(--c) 12%, transparent);
+        }
+
+        /* Sections */
         .category {
-            animation: fadeInUp 0.8s ease-out backwards;
+            margin-bottom: 3.5rem;
+            animation: rise 0.8s cubic-bezier(.2, .8, .2, 1) both;
         }
 
-        .category:nth-child(1) {
-            animation-delay: 0.1s;
-            --category-color: #f59e0b;
-        }
+        .category:nth-of-type(1) { animation-delay: 0.15s; }
+        .category:nth-of-type(2) { animation-delay: 0.22s; }
+        .category:nth-of-type(3) { animation-delay: 0.29s; }
+        .category:nth-of-type(4) { animation-delay: 0.36s; }
 
-        .category:nth-child(2) {
-            animation-delay: 0.2s;
-            --category-color: #60a5fa;
-        }
-
-        .category:nth-child(3) {
-            animation-delay: 0.3s;
-            --category-color: #f43f5e;
-        }
-
-        .category:nth-child(4) {
-            animation-delay: 0.4s;
-            --category-color: #a78bfa;
+        .category-head {
+            display: flex;
+            align-items: baseline;
+            gap: 0.75rem;
+            margin-bottom: 1.25rem;
         }
 
         .category-title {
-            font-size: 1.4rem;
+            font-size: 1.5rem;
             font-weight: 600;
-            color: var(--category-color);
-            margin: 0 0 1.25rem 0;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .category-count {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--c);
+            background: color-mix(in srgb, var(--c) 14%, transparent);
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, 280px);
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1rem;
         }
 
+        /* Cards */
         .card {
-            width: 280px;
-            background-color: var(--card-bg);
-            border-radius: 1rem;
-            padding: 1.75rem;
-            text-decoration: none;
-            color: inherit;
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-            box-shadow: var(--card-shadow);
-            border: 1px solid transparent;
-            border-top: 4px solid var(--card-color);
+            --mx: 50%;
+            --my: 0%;
+            position: relative;
             display: flex;
             flex-direction: column;
-            position: relative;
+            gap: 0.9rem;
+            padding: 1.4rem;
+            border-radius: var(--radius);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: inherit;
+            text-decoration: none;
             overflow: hidden;
+            isolation: isolate;
+            transition: transform 0.35s cubic-bezier(.2, .8, .2, 1), border-color 0.35s, background 0.35s, box-shadow 0.35s;
         }
 
-        .card:hover {
-            transform: translateY(-6px);
-            box-shadow: var(--card-hover-shadow);
-            border-color: rgba(255, 255, 255, 0.1);
-            border-top-color: var(--card-color);
+        /* Pointer-following glow */
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in srgb, var(--card-color) 18%, transparent), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .card:hover,
+        .card:focus-visible {
+            transform: translateY(-4px);
+            border-color: color-mix(in srgb, var(--card-color) 45%, transparent);
+            background: var(--surface-hover);
+            box-shadow: 0 20px 40px -20px color-mix(in srgb, var(--card-color) 50%, transparent);
+            outline: none;
+        }
+
+        .card:hover::before,
+        .card:focus-visible::before {
+            opacity: 1;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            color: var(--card-color);
+            background: color-mix(in srgb, var(--card-color) 14%, transparent);
+            border: 1px solid color-mix(in srgb, var(--card-color) 25%, transparent);
+            transition: transform 0.35s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .card:hover .icon {
+            transform: scale(1.08) rotate(-4deg);
+        }
+
+        .go {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            color: var(--text-faint);
+            transition: all 0.3s;
+        }
+
+        .go svg {
+            width: 16px;
+            height: 16px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover .go {
+            background: var(--card-color);
+            border-color: var(--card-color);
+            color: #0b0f19;
+        }
+
+        .card:hover .go svg {
+            transform: rotate(-45deg);
         }
 
         .card h2 {
-            font-size: 1.5rem;
-            margin-top: 0;
-            margin-bottom: 0.5rem;
-            color: var(--text-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            margin: 0.3rem 0 0;
         }
 
         .card p {
-            color: var(--text-secondary);
-            line-height: 1.6;
-            flex-grow: 1;
             margin: 0;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.55;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
-        .card-footer {
-            margin-top: 1.25rem;
-            font-weight: 600;
-            color: var(--card-color);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: color 0.3s;
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: none; }
         }
 
-        .card:hover .card-footer {
-            color: var(--accent-hover);
+        @media (max-width: 720px) {
+            header.hero { padding-top: 3.5rem; }
+            .grid { grid-template-columns: 1fr; }
         }
 
-        .arrow {
-            transition: transform 0.3s ease;
-        }
-
-        .card:hover .arrow {
-            transform: translateX(5px);
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @media (max-width: 600px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .card {
-                width: 100%;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
             }
         }
     </style>
 </head>
 
 <body>
+    <div class="bg" aria-hidden="true"></div>
 
-    <header>
-        <h1>Educational Apps For Kids</h1>
-        <p class="subtitle">Explore our collection of interactive learning tools</p>
-    </header>
+    <div class="wrap">
+        <header class="hero">
+            <h1>Learn by <span class="grad">playing</span></h1>
+            <p class="subtitle">Hands-on explorers for shapes, numbers, combinatorics and other math concepts.</p>
+        </header>
 
-    <div class="categories">
-
-        <section class="category">
-            <h3 class="category-title">Numbers</h3>
-            <div class="grid">
-                <a href="./multiplication/index.html" class="card" style="--card-color: #10b981">
-                    <h2>Multiplication Master</h2>
-                    <p>Practice your times tables in a fun, gamified environment. Track your progress and achieve mastery.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
-
-                <a href="./time-diff/index.html" class="card" style="--card-color: #3b82f6">
-                    <h2>Time Difference</h2>
-                    <p>Learn to calculate the difference between two timestamps. Test your skills across varying difficulty levels.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
-
-                <a href="./equations-balance/index.html" class="card" style="--card-color: #116590">
-                    <h2>Equations Balance</h2>
-                    <p>Solve equations by balancing the scale! Discover the mystery weight with logic and physics.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
-
-                <a href="./decimals/index.html" class="card" style="--card-color: #a78bfa">
-                    <h2>Decimal Addition</h2>
-                    <p>Visualize decimal numbers as stacked blocks grouped into whole units. Add two numbers and watch how blocks fill and carry across groups.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
-
-                <a href="./division/index.html" class="card" style="--card-color: #22d3ee">
-                    <h2>Division with Hops</h2>
-                    <p>See division as number-line hops. Choose a dividend and divisor, watch coloured arcs jump by the divisor, and optionally reveal the remainder gap.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
-
-                <a href="./parity/index.html" class="card" style="--card-color: #f472b6">
-                    <h2>Odd or Even?</h2>
-                    <p>Discover parity by pairing things up. Watch 10 friends form 5 perfect pairs, see how odd numbers leave one alone, then add two groups and predict whether the sum is odd or even.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
-
-                <a href="./fractions/index.html" class="card" style="--card-color: #f97316">
-                    <h2>Fraction Addition</h2>
-                    <p>Add two fractions and see them as pizza slices. Find the common denominator to watch slices subdivide and combine.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+        <nav class="toolbar" id="toolbar">
+            <div class="pills">
+                <a class="pill" href="#geometry" style="--c:#2dd4bf">Geometry &amp; 3D</a>
+                <a class="pill" href="#numbers" style="--c:#fbbf24">Numbers</a>
+                <a class="pill" href="#combinatorics" style="--c:#818cf8">Combinatorics</a>
+                <a class="pill" href="#games" style="--c:#f472b6">Games</a>
             </div>
-        </section>
+        </nav>
 
-        <section class="category">
-            <h3 class="category-title">Geometry and 3D</h3>
-            <div class="grid">
-                <a href="./coordinates/index.html" class="card" style="--card-color: #f43f5e">
-                    <h2>Coordinates</h2>
-                    <p>Master the Cartesian plane with this interactive tool. Draw inequalities, visualize regions, and understand linear equations.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+        <main>
+            <section class="category" id="geometry" style="--c:#2dd4bf">
+                <div class="category-head">
+                    <h3 class="category-title">Geometry &amp; 3D</h3>
+                    <span class="category-count"></span>
+                </div>
+                <div class="grid">
+                    <a href="./coordinates/index.html" class="card" style="--card-color: #f43f5e">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18"/><path d="M5 19 19 5" opacity=".6"/><circle cx="16" cy="8" r="1.5" fill="currentColor"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Coordinates</h2>
+                        <p>Master the Cartesian plane with this interactive tool. Draw inequalities, visualize regions, and understand linear equations.</p>
+                    </a>
 
-                <a href="./cubes/index.html" class="card" style="--card-color: #8b5cf6">
-                    <h2>Cubes Builder</h2>
-                    <p>Build and visualize 3D structures with colorful cubes. Create, rotate, and explore in a 3D environment.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+                    <a href="./cubes/index.html" class="card" style="--card-color: #8b5cf6">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Cubes Builder</h2>
+                        <p>Build and visualize 3D structures with colorful cubes. Create, rotate, and explore in a 3D environment.</p>
+                    </a>
 
-                <a href="./cubenets/index.html" class="card" style="--card-color: #f59e0b">
-                    <h2>Cube Nets</h2>
-                    <p>Explore 11 different net shapes and watch them fold into 3D cubes. Interactive visualization of geometry concepts.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+                    <a href="./cubenets/index.html" class="card" style="--card-color: #f59e0b">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 3h6v6H9zM3 9h6v6H3zM9 9h6v6H9zM15 9h6v6h-6zM9 15h6v6H9z"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Cube Nets</h2>
+                        <p>Explore 11 different net shapes and watch them fold into 3D cubes. Interactive visualization of geometry concepts.</p>
+                    </a>
 
-                <a href="./cubes-problem/index.html" class="card" style="--card-color: #be185d">
-                    <h2>Cubes Problem</h2>
-                    <p>Visualize and solve a 3D geometry problem involving rubber bands on a stack of cubes.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+                    <a href="./cubes-problem/index.html" class="card" style="--card-color: #ec4899">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM5 12h14"/><path d="M3 8c6 2 12 2 18 0M3 16c6 2 12 2 18 0" opacity=".6"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Cubes Problem</h2>
+                        <p>Visualize and solve a 3D geometry problem involving rubber bands on a stack of cubes.</p>
+                    </a>
 
-                <a href="./symmetry/index.html" class="card" style="--card-color: #14b8a6">
-                    <h2>Symmetry Explorer</h2>
-                    <p>Draw shapes and discover the magic of reflection symmetry. Drag the mirror line to any angle, then watch your shapes fold across it with a satisfying animation.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+                    <a href="./symmetry/index.html" class="card" style="--card-color: #14b8a6">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20" stroke-dasharray="2 3"/><path d="M9 6 3 18h6zM15 6l6 12h-6z"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Symmetry Explorer</h2>
+                        <p>Draw shapes and discover the magic of reflection symmetry. Drag the mirror line to any angle, then watch your shapes fold across it with a satisfying animation.</p>
+                    </a>
 
-                <a href="./angles/index.html" class="card" style="--card-color: #f97316">
-                    <h2>Angles Explorer</h2>
-                    <p>Discover how angles work by dragging rays and watching adjacent sectors add up. Build intuition for right angles, straight lines, and more.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+                    <a href="./angles/index.html" class="card" style="--card-color: #f97316">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M4 20 16 6"/><path d="M10 20a6 6 0 0 0-2-4.6" opacity=".7"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Angles Explorer</h2>
+                        <p>Discover how angles work by dragging rays and watching adjacent sectors add up. Build intuition for right angles, straight lines, and more.</p>
+                    </a>
 
-                <a href="./turns/index.html" class="card" style="--card-color: #22d3ee">
-                    <h2>Left or Right?</h2>
-                    <p>Follow a character walking a zig-zag path. At each turn, decide: is it a left turn or a right turn? Collect gems along the way!</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
-            </div>
-        </section>
+                    <a href="./turns/index.html" class="card" style="--card-color: #22d3ee">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-7a4 4 0 0 0-4-4H4"/><path d="m7 7-3 3 3 3"/><path d="M12 14a4 4 0 0 1 4-4h4M17 7l3 3-3 3" opacity=".6"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Left or Right?</h2>
+                        <p>Follow a character walking a zig-zag path. At each turn, decide: is it a left turn or a right turn? Collect gems along the way!</p>
+                    </a>
+                </div>
+            </section>
 
-        <section class="category">
-            <h3 class="category-title">Combinatorics</h3>
-            <div class="grid">
-                <a href="./gridpaths/index.html" class="card" style="--card-color: #818cf8">
-                    <h2>Grid Paths</h2>
-                    <p>Count without counting one by one. Walk a robot to the treasure using only right and down steps, collect every different way, then fill each corner with the number of ways to reach it and watch Pascal's rule appear.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+            <section class="category" id="numbers" style="--c:#fbbf24">
+                <div class="category-head">
+                    <h3 class="category-title">Numbers</h3>
+                    <span class="category-count"></span>
+                </div>
+                <div class="grid">
+                    <a href="./multiplication/index.html" class="card" style="--card-color: #10b981">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Multiplication Master</h2>
+                        <p>Practice your times tables in a fun, gamified environment. Track your progress and achieve mastery.</p>
+                    </a>
 
-                <a href="./sumways/index.html" class="card" style="--card-color: #fbbf24">
-                    <h2>Coins and Stairs</h2>
-                    <p>Two ways to break a number apart. Pay an amount with coins where the order means nothing, or hop a frog up the stairs where 1+2 and 2+1 are different climbs — then fill in the numbers and meet Fibonacci.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
-            </div>
-        </section>
+                    <a href="./time-diff/index.html" class="card" style="--card-color: #3b82f6">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Time Difference</h2>
+                        <p>Learn to calculate the difference between two timestamps. Test your skills across varying difficulty levels.</p>
+                    </a>
 
-        <section class="category">
-            <h3 class="category-title">Games</h3>
-            <div class="grid">
-                <a href="./tetris/index.html" class="card" style="--card-color: #06b6d4">
-                    <h2>Neon Tetris</h2>
-                    <p>Experience the classic block-stacking game with a modern neon aesthetic and smooth gameplay.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+                    <a href="./equations-balance/index.html" class="card" style="--card-color: #38bdf8">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M4 7h16"/><path d="m4 7-2.5 6h5zM20 7l-2.5 6h5z"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Equations Balance</h2>
+                        <p>Solve equations by balancing the scale! Discover the mystery weight with logic and physics.</p>
+                    </a>
 
-                <a href="./rocket-game/index.html" class="card" style="--card-color: #ec4899">
-                    <h2>Space Rocket</h2>
-                    <p>Fly a rocket ship through space, collect diamonds for points and avoid dangerous asteroids to survive!</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+                    <a href="./decimals/index.html" class="card" style="--card-color: #a78bfa">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 14h5v6H4zM4 8h5v6H4zM15 17h5v3h-5z"/><circle cx="12" cy="19" r="1.2" fill="currentColor"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Decimal Addition</h2>
+                        <p>Visualize decimal numbers as stacked blocks grouped into whole units. Add two numbers and watch how blocks fill and carry across groups.</p>
+                    </a>
 
-                <a href="./sokoban/index.html" class="card" style="--card-color: #a3e635">
-                    <h2>Sokoban</h2>
-                    <p>Push boxes onto the gold goals in this classic puzzle game. 60 levels of increasing challenge — think before you move!</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
+                    <a href="./division/index.html" class="card" style="--card-color: #22d3ee">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 19h20"/><path d="M3 18a4.5 4.5 0 0 1 9 0M12 18a4.5 4.5 0 0 1 9 0" opacity=".8"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Division with Hops</h2>
+                        <p>See division as number-line hops. Choose a dividend and divisor, watch coloured arcs jump by the divisor, and optionally reveal the remainder gap.</p>
+                    </a>
 
-                <a href="./wordle/index.html" class="card" style="--card-color: #4ade80">
-                    <h2>Wordle</h2>
-                    <p>Guess the hidden 5-letter word in 6 tries. Letters light up green, yellow, or grey to guide your next guess. Easy and Hard modes.</p>
-                    <div class="card-footer">Launch App <span class="arrow">→</span></div>
-                </a>
-            </div>
-        </section>
+                    <a href="./parity/index.html" class="card" style="--card-color: #f472b6">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="7" r="2.3"/><circle cx="12" cy="7" r="2.3"/><circle cx="6" cy="14" r="2.3"/><circle cx="12" cy="14" r="2.3"/><circle cx="19" cy="17" r="2.3" opacity=".55"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Odd or Even?</h2>
+                        <p>Discover parity by pairing things up. Watch 10 friends form 5 perfect pairs, see how odd numbers leave one alone, then add two groups and predict whether the sum is odd or even.</p>
+                    </a>
+
+                    <a href="./fractions/index.html" class="card" style="--card-color: #fb923c">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7.8 4.5M12 12l-7.8 4.5"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Fraction Addition</h2>
+                        <p>Add two fractions and see them as pizza slices. Find the common denominator to watch slices subdivide and combine.</p>
+                    </a>
+                </div>
+            </section>
+
+            <section class="category" id="combinatorics" style="--c:#818cf8">
+                <div class="category-head">
+                    <h3 class="category-title">Combinatorics</h3>
+                    <span class="category-count"></span>
+                </div>
+                <div class="grid">
+                    <a href="./gridpaths/index.html" class="card" style="--card-color: #818cf8">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z" opacity=".35"/><path d="M4 12h16M12 4v16" opacity=".35"/><path d="M4 4h8v8h8v8"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Grid Paths</h2>
+                        <p>Count without counting one by one. Walk a robot to the treasure using only right and down steps, collect every different way, then fill each corner with the number of ways to reach it and watch Pascal's rule appear.</p>
+                    </a>
+
+                    <a href="./sumways/index.html" class="card" style="--card-color: #fbbf24">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h4v-4h4v-4h4V9h4V5h2"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Coins and Stairs</h2>
+                        <p>Two ways to break a number apart. Pay an amount with coins where the order means nothing, or hop a frog up the stairs where 1+2 and 2+1 are different climbs — then fill in the numbers and meet Fibonacci.</p>
+                    </a>
+                </div>
+            </section>
+
+            <section class="category" id="games" style="--c:#f472b6">
+                <div class="category-head">
+                    <h3 class="category-title">Games</h3>
+                    <span class="category-count"></span>
+                </div>
+                <div class="grid">
+                    <a href="./tetris/index.html" class="card" style="--card-color: #06b6d4">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 15h6v6H3zM9 15h6v6H9zM15 15h6v6h-6zM9 9h6v6H9z"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Neon Tetris</h2>
+                        <p>Experience the classic block-stacking game with a modern neon aesthetic and smooth gameplay.</p>
+                    </a>
+
+                    <a href="./rocket-game/index.html" class="card" style="--card-color: #ec4899">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2.5 4.5 6 4.5 10l-1.5 4H9l-1.5-4C7.5 8 9 4.5 12 2z"/><circle cx="12" cy="9" r="1.6"/><path d="M7.5 12 5 15l2.5 1M16.5 12l2.5 3-2.5 1M10.5 19.5 12 22l1.5-2.5"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Space Rocket</h2>
+                        <p>Fly a rocket ship through space, collect diamonds for points and avoid dangerous asteroids to survive!</p>
+                    </a>
+
+                    <a href="./sokoban/index.html" class="card" style="--card-color: #a3e635">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7h11v11H10zM10 7l11 11M21 7 10 18"/><path d="M3 12.5h4M5 10.5l2 2-2 2"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Sokoban</h2>
+                        <p>Push boxes onto the gold goals in this classic puzzle game. 60 levels of increasing challenge — think before you move!</p>
+                    </a>
+
+                    <a href="./wordle/index.html" class="card" style="--card-color: #4ade80">
+                        <div class="card-top">
+                            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="8" width="6" height="8" rx="1.5" fill="currentColor" fill-opacity=".35"/><rect x="9" y="8" width="6" height="8" rx="1.5"/><rect x="16" y="8" width="6" height="8" rx="1.5" fill="currentColor" fill-opacity=".35"/></svg></div>
+                            <div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                        </div>
+                        <h2>Wordle</h2>
+                        <p>Guess the hidden 5-letter word in 6 tries. Letters light up green, yellow, or grey to guide your next guess. Easy and Hard modes.</p>
+                    </a>
+                </div>
+            </section>
+
+        </main>
 
     </div>
 
+    <script>
+        const sections = [...document.querySelectorAll('.category')];
+        const cards = [...document.querySelectorAll('.card')];
+
+        for (const s of sections) {
+            s.querySelector('.category-count').textContent = s.querySelectorAll('.card').length;
+        }
+
+        // Pointer-following glow on cards
+        for (const c of cards) {
+            c.addEventListener('pointermove', e => {
+                const r = c.getBoundingClientRect();
+                c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+                c.style.setProperty('--my', `${e.clientY - r.top}px`);
+            });
+        }
+
+        // Toolbar border when stuck + active pill for the section in view
+        const toolbar = document.getElementById('toolbar');
+        const pills = [...document.querySelectorAll('.pill')];
+        new IntersectionObserver(([e]) => toolbar.classList.toggle('stuck', e.intersectionRatio < 1 && e.boundingClientRect.top < 1),
+            { threshold: [1], rootMargin: '-1px 0px 0px 0px' }).observe(toolbar);
+
+        const spy = new IntersectionObserver(entries => {
+            for (const e of entries) {
+                if (!e.isIntersecting) continue;
+                pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === `#${e.target.id}`));
+            }
+        }, { rootMargin: '-40% 0px -55% 0px' });
+        sections.forEach(s => spy.observe(s));
+    </script>
 </body>
 
 </html>
