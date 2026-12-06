@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tower of Hanoi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside id="ui-panel">
+        <a href="../index.html" class="back-link">← Home</a>
+        <h1 class="app-title">Tower of Hanoi</h1>
+
+        <div class="section">
+            <div class="section-label">Number of discs</div>
+            <div class="count-control">
+                <button class="adjust-btn" id="discs-down">−</button>
+                <span class="count-number" id="discs-display">3</span>
+                <button class="adjust-btn" id="discs-up">+</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="stat-label">Moves</span>
+                <span class="stat-val" id="moves-display">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Minimum</span>
+                <span class="stat-val accent" id="min-display">7</span>
+            </div>
+            <div class="stat-box wide">
+                <span class="stat-label">Your Best</span>
+                <span class="stat-val good" id="best-display">—</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="btn-row">
+                <button class="ghost-btn" id="undo-btn">↩ Undo</button>
+                <button class="ghost-btn" id="restart-btn">↺ Restart</button>
+            </div>
+            <button class="ghost-btn" id="hint-btn">💡 Next Move Hint</button>
+            <div class="solve-row">
+                <button class="main-btn" id="solve-btn">▶ Auto-Solve</button>
+                <button class="ghost-btn speed-btn" id="speed-btn" title="Auto-solve speed">1×</button>
+            </div>
+        </div>
+
+        <div class="hint">
+            Move all discs to the <b>Goal</b> peg.<br>
+            • Move only 1 disc at a time.<br>
+            • Never put a bigger disc on a smaller one!<br>
+            Keys: <b>1 2 3</b> pegs, <b>U</b> undo, <b>R</b> restart.
+        </div>
+    </aside>
+
+    <main id="viz-area">
+        <div id="stage">
+            <svg id="board" viewBox="0 0 840 440" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                    <marker id="hint-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 8 5 L 0 9 z" fill="#fbbf24"></path>
+                    </marker>
+                </defs>
+                <g id="pegs-layer"></g>
+                <g id="discs-layer"></g>
+                <g id="hint-layer"></g>
+            </svg>
+        </div>
+
+        <div id="verdict">
+            <div id="verdict-word">Move the tower to the Goal peg!</div>
+            <div id="verdict-sub">Tap a peg (or drag its top disc) to pick up a disc.</div>
+        </div>
+
+        <div class="pattern-wrap">
+            <div class="pattern-label">Discover the pattern: Minimum moves = 2ⁿ − 1</div>
+            <div id="pattern-strip"></div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One-Stroke Draw — Eulerian Paths</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <aside id="ui-panel">
+        <a href="../index.html" class="back-link">← Home</a>
+        <h1 class="app-title">One-Stroke Draw</h1>
+
+        <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="draw">Draw</button>
+            <button class="mode-tab" data-mode="build">Build</button>
+        </div>
+
+        <div id="draw-controls">
+            <div class="section">
+                <div class="section-label">Puzzle</div>
+                <div class="puzzle-list" id="puzzle-list"></div>
+            </div>
+
+            <div class="section">
+                <label class="toggle-row" for="show-degrees">
+                    <span>Show corner counts</span>
+                    <input type="checkbox" id="show-degrees">
+                    <span class="toggle-pill" aria-hidden="true"></span>
+                </label>
+            </div>
+
+            <div class="section">
+                <div class="btn-row">
+                    <button class="ghost-btn" id="undo-btn">↩ Step back</button>
+                    <button class="ghost-btn" id="reset-btn">↺ Reset</button>
+                </div>
+                <button class="main-btn" id="solve-btn">Watch Solution</button>
+            </div>
+        </div>
+
+        <div id="build-controls" hidden>
+            <div class="section">
+                <div class="section-label">Tools</div>
+                <div class="tool-grid">
+                    <button class="tool-btn active" data-tool="dot">● Add / Connect</button>
+                    <button class="tool-btn" data-tool="erase">✕ Erase</button>
+                </div>
+                <p class="mini-note">Tap empty space to drop a corner. Tap two corners to add a road (tap again for a second bridge!).</p>
+            </div>
+
+            <div class="section">
+                <div class="rule-card" id="build-rule-card">
+                    <div class="rule-counts">
+                        <span class="badge even" id="even-count">0 even</span>
+                        <span class="badge odd" id="odd-count">0 odd</span>
+                    </div>
+                    <div class="rule-text" id="build-rule-text">Add corners and roads to test Euler's rule!</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <button class="main-btn" id="test-custom-btn">Try Drawing It →</button>
+                <button class="ghost-btn" id="clear-build-btn">Clear canvas</button>
+            </div>
+        </div>
+
+        <div class="hint" id="hint"></div>
+    </aside>
+
+    <main id="viz-area">
+        <div class="progress-bar-wrap">
+            <div class="progress-pill" id="edge-progress">0 / 0 roads traced</div>
+            <div class="legend-pills" id="degree-legend" hidden>
+                <span class="leg-item"><i class="leg-dot even"></i>Even corner (pass through)</span>
+                <span class="leg-item"><i class="leg-dot odd"></i>Odd corner (start / end)</span>
+            </div>
+        </div>
+
+        <div id="stage">
+            <svg id="board" viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                <g id="river-layer"></g>
+                <g id="edges-layer"></g>
+                <g id="verts-layer"></g>
+                <g id="walker" hidden>
+                    <circle r="16" id="walker-ring"></circle>
+                    <circle r="9" id="walker-core"></circle>
+                </g>
+            </svg>
+        </div>
+
+        <div id="verdict">
+            <div id="verdict-word">Pick a starting corner!</div>
+            <div id="verdict-sub">Trace every road in one continuous stroke without repeating any.</div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
