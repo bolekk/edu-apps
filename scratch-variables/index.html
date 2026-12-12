@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch global vs local variables</title>
+<meta name="claude:search" content="An animated diagram of global and local variables in Scratch. A fish sprite and two clones take turns changing a score: on one side they all share a single variable on the Stage and all see every change, on the other each keeps its own copy. Bright blue and orange, playful classroom explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1830);--ink:light-dark(#1b2240,#eef1fb);--soft:light-dark(#6a7294,#a2abcb);
+--band:light-dark(#4c97ff,#1d3a78);--panel:light-dark(#eef4ff,#17244a);--line:light-dark(#a9c6f8,#3d5e9e);
+--or:#ff8c1a;--ord:#db6e00;--hot:#ff4d6d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header{background:var(--band);color:#fff}
+.home{display:inline-block;color:#fff;font-weight:800;text-decoration:none;opacity:.85;margin-bottom:10px;padding-block:6px}.home:hover{opacity:1;text-decoration:underline}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:900}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;max-width:960px;margin:0 auto}
+.sc{background:var(--panel);border-radius:20px;padding:clamp(20px,3.5vw,44px);display:flex;flex-direction:column;gap:20px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0;font-weight:900}
+.sub{margin:4px 0 0;color:var(--soft);font-weight:700;font-size:18px}
+.stage{align-self:center;text-align:center}
+.stage small{display:block;color:var(--soft);font-weight:800;font-size:13px;margin-bottom:4px}
+.vb{display:inline-flex;align-items:center;gap:10px;background:var(--or);color:#fff;font-weight:800;border-radius:12px;padding:7px 8px 7px 14px;border-bottom:4px solid var(--ord);font-size:clamp(16px,2.2vw,20px)}
+.vb b{background:#fff;color:#1b2240;border-radius:999px;min-width:44px;padding:0 10px;text-align:center;font-size:clamp(22px,3vw,28px)}
+.vb.big{font-size:clamp(20px,3vw,26px);padding:10px 10px 10px 18px}.vb.big b{font-size:clamp(30px,4.5vw,42px);min-width:72px}
+svg.links{width:100%;height:clamp(60px,9vw,96px);display:block;margin-block:-8px}
+svg.links line{stroke:var(--line);stroke-width:3;vector-effect:non-scaling-stroke;transition:stroke .25s}
+svg.links line.w{stroke:var(--hot);stroke-width:5}
+svg.links line.r{stroke:var(--or);stroke-width:5}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,32px)}
+.sp{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;position:relative;padding-top:44px}
+.sp svg{width:min(100%,150px);height:auto;transition:transform .25s}
+.nm{font-weight:800;font-size:clamp(14px,2vw,17px);color:var(--soft)}
+.sees{font-weight:900;font-size:clamp(24px,3.6vw,34px);line-height:1;color:var(--ink);background:var(--bg);border-radius:999px;padding:8px 20px;transition:color .25s}
+.stub{width:3px;height:16px;background:var(--line);margin-block:-4px}
+.tag{position:absolute;top:0;left:50%;transform:translate(-50%,6px);opacity:0;white-space:nowrap;background:var(--or);color:#fff;font-weight:900;font-size:clamp(14px,2vw,17px);border-radius:8px;padding:4px 11px;border-bottom:3px solid var(--ord);transition:opacity .2s,transform .2s}
+.act .tag{opacity:1;transform:translate(-50%,0)}
+.act svg{transform:translateY(-6px) rotate(-6deg)}
+.pop{animation:pu .55s ease}
+@keyframes pu{40%{transform:scale(1.2);box-shadow:0 0 0 6px color-mix(in srgb,var(--hot) 40%,transparent)}}
+.sees.pop{color:var(--hot)}
+.foot{margin:0;text-align:center;font-weight:800;color:var(--soft);font-size:18px}
+.foot b{color:var(--ink)}
+.ctl{display:flex;justify-content:center;margin-top:24px}
+button{font:inherit;font-weight:800;cursor:pointer;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 20px;min-height:44px}
+button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.pop{animation:none}.sp svg,.tag,svg.links line{transition:none}.act svg{transform:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap"><a class="home" href="../index.html">← Home</a><h1>Global vs local variables in Scratch</h1></div></header>
+
+<main class="band"><div class="wrap">
+<div class="grid">
+<section class="sc">
+<div><h2>For all sprites</h2><p class="sub">One shared score. Everyone sees every change.</p></div>
+<div class="stage"><small>Stage</small><span class="vb big" id="gbox">score <b id="gval">0</b></span></div>
+<svg class="links" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true">
+<line id="gl0" x1="150" y1="0" x2="50" y2="100"/><line id="gl1" x1="150" y1="0" x2="150" y2="100"/><line id="gl2" x1="150" y1="0" x2="250" y2="100"/>
+</svg>
+<div class="row" id="grow"></div>
+<p class="foot"><b>1</b> copy of score</p>
+</section>
+
+<section class="sc">
+<div><h2>For this sprite only</h2><p class="sub">Each has its own score. Changes stay private.</p></div>
+<div class="row" id="lrow"></div>
+<p class="foot"><b>3</b> copies of score</p>
+</section>
+</div>
+<div class="ctl"><button id="pp" aria-pressed="false">Pause</button></div>
+</div></main>
+
+<script>
+{
+const who=['Fish','Clone 1','Clone 2'];
+const fish=`<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="74" rx="34" ry="4" fill="currentColor" opacity=".12"/><path d="M92 40 L116 20 L110 40 L116 60 Z" fill="#ff6680"/><ellipse cx="55" cy="40" rx="40" ry="26" fill="#ff6680"/><path d="M20 46 Q55 70 92 44 Q60 60 20 46Z" fill="#000" opacity=".12"/><path d="M45 16 Q58 2 72 16Z" fill="#ff6680"/><circle cx="34" cy="34" r="8" fill="#fff"/><circle cx="32" cy="34" r="4" fill="#1b2240"/><path d="M18 46 Q24 50 30 46" stroke="#1b2240" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+const tag='<span class="tag">score + 1</span>';
+const $=id=>document.getElementById(id);
+const pop=el=>{el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')};
+
+$('grow').innerHTML=who.map((n,i)=>`<div class="sp" id="gs${i}">${tag}${fish}<div class="nm">${n}</div><div class="sees" id="gv${i}">0</div></div>`).join('');
+$('lrow').innerHTML=who.map((n,i)=>`<div class="sp" id="ls${i}">${tag}${fish}<div class="nm">${n}</div><div class="stub"></div><span class="vb" id="lv${i}">score <b>0</b></span></div>`).join('');
+
+const lines=[0,1,2].map(i=>$('gl'+i));
+let g=0,l=[0,0,0],last=-1,on=true,timer;
+const set=(el,v)=>{(el.querySelector('b')||el).textContent=v};
+
+function step(){
+ let i;do{i=Math.floor(Math.random()*3)}while(i===last);last=i;
+ if(g>=9){g=0;l=[0,0,0];set($('gval'),0);who.forEach((_,k)=>{set($('gv'+k),0);set($('lv'+k),0)})}
+ $('gs'+i).classList.add('act');$('ls'+i).classList.add('act');
+ setTimeout(()=>{
+  g++;l[i]++;
+  lines[i].classList.add('w');set($('gval'),g);pop($('gbox'));
+  set($('lv'+i),l[i]);pop($('lv'+i));
+ },450);
+ setTimeout(()=>{
+  lines.forEach(x=>x.classList.add('r'));
+  who.forEach((_,k)=>{set($('gv'+k),g);pop($('gv'+k))});
+ },900);
+ setTimeout(()=>{
+  lines.forEach(x=>x.classList.remove('w','r'));
+  $('gs'+i).classList.remove('act');$('ls'+i).classList.remove('act');
+ },1700);
+}
+const run=()=>{clearInterval(timer);if(on){step();timer=setInterval(step,2400)}};
+$('pp').addEventListener('click',()=>{on=!on;$('pp').textContent=on?'Pause':'Play';$('pp').setAttribute('aria-pressed',String(!on));run()});
+setTimeout(run,600);
+}
+</script>
+</body>
+</html>
