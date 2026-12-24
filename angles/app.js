@@ -125,7 +125,7 @@ function draw() {
         const lp = rayPoint(midDeg, labelDist);
         const sectorDeg = Math.round(rays[i + 1] - rays[i]);
         ctx.save();
-        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.font = 'bold 16px Outfit, sans-serif';
         ctx.fillStyle = color;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -203,7 +203,7 @@ function draw() {
     const tick = rayPoint(0, rl + 18);
     ctx.save();
     ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
-    ctx.font = '12px Inter, sans-serif';
+    ctx.font = '12px Outfit, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillText('0°', tick.x, tick.y);

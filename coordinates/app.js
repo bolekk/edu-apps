@@ -490,7 +490,7 @@ function drawLine(item) {
 
 function drawLabel(item) {
     ctx.fillStyle = item.color;
-    ctx.font = 'bold 14px Inter, sans-serif';
+    ctx.font = 'bold 14px Outfit, sans-serif';
 
     const padding = 10;
     let x, y, text;
@@ -638,7 +638,7 @@ function drawPoints() {
             drawArrowHead(x, y, x0, y);
 
             // Labels
-            ctx.font = '12px Inter, sans-serif';
+            ctx.font = '12px Outfit, sans-serif';
             ctx.fillStyle = point.color;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -664,7 +664,7 @@ function drawPoints() {
 
         // Label
         ctx.fillStyle = 'white';
-        ctx.font = '12px Inter, sans-serif';
+        ctx.font = '12px Outfit, sans-serif';
         ctx.textAlign = 'left';
         ctx.textBaseline = 'alphabetic';
         ctx.fillText(`(${point.x}, ${point.y})`, x + 10, y - 10);

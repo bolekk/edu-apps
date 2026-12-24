@@ -449,7 +449,7 @@ function drawStartMarker() {
     ctx.lineWidth = 2.5;
     ctx.stroke();
     // label
-    ctx.font = 'bold 12px Inter, sans-serif';
+    ctx.font = 'bold 12px Outfit, sans-serif';
     ctx.fillStyle = '#4ade80';
     ctx.textAlign = 'center';
     ctx.fillText('START', sp.x, sp.y - 24);
@@ -472,7 +472,7 @@ function drawFinishLine() {
     ctx.lineWidth = 2.5;
     ctx.stroke();
     // label
-    ctx.font = 'bold 12px Inter, sans-serif';
+    ctx.font = 'bold 12px Outfit, sans-serif';
     ctx.fillStyle = '#22d3ee';
     ctx.textAlign = 'center';
     ctx.fillText('FINISH', fp.x, fp.y - 24);
@@ -631,7 +631,7 @@ function drawQuestionBanner() {
     const padding = { x: 24, y: 10 };
 
     ctx.save();
-    ctx.font = 'bold 20px Inter, sans-serif';
+    ctx.font = 'bold 20px Outfit, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const textW = ctx.measureText(text).width;
@@ -677,7 +677,7 @@ function drawFeedbackOverlay() {
         ctx.fill();
 
         // Big label above gem
-        ctx.font = 'bold 44px Inter, sans-serif';
+        ctx.font = 'bold 44px Outfit, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = color;
@@ -687,13 +687,13 @@ function drawFeedbackOverlay() {
         ctx.shadowBlur = 0;
 
         // Icon below label
-        ctx.font = 'bold 32px Inter, sans-serif';
+        ctx.font = 'bold 32px Outfit, sans-serif';
         ctx.fillText(feedbackCorrect ? '✓' : '✗', gx, gy - 18);
     } else {
         // Turn feedback — near character
         const x = character.x;
         const y = character.y;
-        ctx.font = 'bold 28px Inter, sans-serif';
+        ctx.font = 'bold 28px Outfit, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillStyle = feedbackCorrect ? '#4ade80' : '#f87171';
@@ -713,15 +713,15 @@ function drawFinishedScreen() {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
 
-    ctx.font = 'bold 48px Inter, sans-serif';
+    ctx.font = 'bold 48px Outfit, sans-serif';
     ctx.fillStyle = '#22d3ee';
     ctx.fillText('You made it!', W / 2, H / 2 - 40);
 
-    ctx.font = '22px Inter, sans-serif';
+    ctx.font = '22px Outfit, sans-serif';
     ctx.fillStyle = '#f8fafc';
     ctx.fillText(`Left turns: ${leftTurns}   Right turns: ${rightTurns}   Points: ${points}`, W / 2, H / 2 + 20);
 
-    ctx.font = '16px Inter, sans-serif';
+    ctx.font = '16px Outfit, sans-serif';
     ctx.fillStyle = '#94a3b8';
     ctx.fillText('Press "New Path" to play again', W / 2, H / 2 + 66);
     ctx.restore();
