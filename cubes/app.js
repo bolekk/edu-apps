@@ -1,4 +1,6 @@
-// 3D Cubes Builder - No-Module Version
+// 3D Cubes Builder
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 // Globals
 let scene, camera, renderer, controls, groundPlane;
@@ -33,8 +35,8 @@ function init() {
     // Shadows removed
     container.appendChild(renderer.domElement);
 
-    // Controls (OrbitControls is added to THREE namespace by the script)
-    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    // Controls
+    controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
     controls.minDistance = 2;

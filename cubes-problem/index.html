@@ -7,9 +7,14 @@
     <title>Cubes Problem - 3D Visualization</title>
     <link rel="stylesheet" href="../fonts/fonts.css">
     <link rel="stylesheet" href="style.css">
-    <!-- Load Three.js globals -->
-    <script src="https://unpkg.com/three@0.147.0/build/three.min.js"></script>
-    <script src="https://unpkg.com/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three/three.module.js",
+        "three/addons/": "../vendor/three/addons/"
+      }
+    }
+    </script>
 </head>
 
 <body>
@@ -43,7 +48,7 @@
 
     <div id="canvas-container"></div>
 
-    <script src="script.js"></script>
+    <script type="module" src="script.js"></script>
 </body>
 
 </html>

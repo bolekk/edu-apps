@@ -1,5 +1,11 @@
-// Imports removed for global script usage
-// Assumes THREE, OrbitControls, NETS are global variables
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// NETS comes from nets.js (a classic script that sets window.NETS).
+
+// Match the look of three.js r147, before color management was turned on by
+// default (r152): treat colors as given and write them out unconverted.
+THREE.ColorManagement.enabled = false;
 
 class App {
     constructor() {
@@ -31,24 +37,27 @@ class App {
         // Renderer
         this.renderer = new THREE.WebGLRenderer({ antialias: true });
         this.renderer.setSize(window.innerWidth, window.innerHeight);
+        this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // r147 look, see top of file
         this.renderer.shadowMap.enabled = true;
         this.container.appendChild(this.renderer.domElement);
 
         // Controls
-        this.controls = new THREE.OrbitControls(this.camera, this.renderer.domElement);
+        this.controls = new OrbitControls(this.camera, this.renderer.domElement);
         this.controls.enableDamping = true;
         this.controls.dampingFactor = 0.05;
 
-        // Lights
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        // Lights. Since r155 three.js uses physical light units; multiplying by
+        // PI and turning off the point light's distance falloff (decay 0)
+        // gives the same brightness as the original r147 values.
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4 * Math.PI);
         this.scene.add(ambientLight);
 
-        const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.8 * Math.PI);
         dirLight.position.set(10, 10, 10);
         dirLight.castShadow = true;
         this.scene.add(dirLight);
 
-        const ptLight = new THREE.PointLight(0x4fdda0, 0.5);
+        const ptLight = new THREE.PointLight(0x4fdda0, 0.5 * Math.PI, 0, 0);
         ptLight.position.set(-5, -5, 5);
         this.scene.add(ptLight);
 

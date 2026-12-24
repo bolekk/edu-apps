@@ -38,9 +38,14 @@
         }
     </style>
 
-    <!-- Load Three.js globals (Old version r147 allows easy global scripts) -->
-    <script src="https://unpkg.com/three@0.147.0/build/three.min.js"></script>
-    <script src="https://unpkg.com/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "../vendor/three/three.module.js",
+        "three/addons/": "../vendor/three/addons/"
+      }
+    }
+    </script>
 </head>
 
 <body>
@@ -83,7 +88,7 @@
     <div id="canvas-container"></div>
 
     <!-- Application Logic -->
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
 </body>
 
 </html>

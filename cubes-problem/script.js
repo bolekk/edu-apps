@@ -1,4 +1,10 @@
 // 3D Visualization for Cube Problem
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// Match the look of three.js r147, before color management was turned on by
+// default (r152): treat colors as given and write them out unconverted.
+THREE.ColorManagement.enabled = false;
 
 // Globals
 let scene, camera, renderer, controls;
@@ -28,18 +34,21 @@ function init() {
     renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
+    renderer.outputColorSpace = THREE.LinearSRGBColorSpace; // r147 look, see top of file
     document.getElementById('canvas-container').appendChild(renderer.domElement);
 
     // --- CONTROLS ---
-    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
 
     // --- LIGHTING ---
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    // Since r155 three.js uses physical light units; multiplying by PI gives
+    // the same brightness as the original r147 values.
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6 * Math.PI);
     scene.add(ambientLight);
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8 * Math.PI);
     dirLight.position.set(5, 10, 7);
     scene.add(dirLight);
 
