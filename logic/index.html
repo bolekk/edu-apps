@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Club</title>
+    <link rel="stylesheet" href="../fonts/fonts.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <a href="../index.html" class="home">← Home</a>
+        <h1>Monster Club</h1>
+        <nav class="tabs" aria-label="Games">
+            <a id="tab-catch" href="#level-1">Who gets in?</a>
+            <a id="tab-build" href="#rule-1">What’s the rule?</a>
+        </nav>
+        <nav id="levels" aria-label="Levels"></nav>
+    </header>
+
+    <main>
+        <p id="lesson"></p>
+        <section class="sign" aria-label="The rule">
+            <div class="sign-title" id="sign-title"></div>
+            <div id="rule"></div>
+            <div id="tray" role="group" aria-label="Blocks"></div>
+        </section>
+        <div id="crowd"></div>
+    </main>
+
+    <footer>
+        <p id="message" aria-live="polite"></p>
+        <div class="buttons">
+            <button id="undo" class="btn">Undo</button>
+            <button id="clear" class="btn">Clear</button>
+            <button id="check" class="btn primary">Check</button>
+            <button id="next" class="btn primary" hidden>Next level →</button>
+        </div>
+    </footer>
+
+    <div id="effect" aria-hidden="true"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

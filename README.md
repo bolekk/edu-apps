@@ -1,7 +1,8 @@
 # Educational Apps
 
 A collection of small, interactive learning apps: hands-on explorers for
-geometry and 3D, numbers, combinatorics, Scratch programming and a few games.
+geometry and 3D, numbers, combinatorics, logic, Scratch programming and a few
+games.
 
 ## Running Locally
 
