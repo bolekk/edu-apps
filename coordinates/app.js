@@ -494,30 +494,92 @@ function drawLabel(item) {
 
     const padding = 10;
     let x, y, text;
+    let align = 'left';
 
     if (item.type === 'linear') {
-        // Place label near center or left
-        const gridX = toGridX(canvas.width / 2);
-        const gridY = item.a * gridX + item.b;
-        x = toScreenX(gridX) + 10;
-        y = toScreenY(gridY) - 10;
-
         const op = item.operator;
         // Format: Y > aX + b
         const bStr = item.b >= 0 ? `+ ${item.b}` : `- ${Math.abs(item.b)}`;
         text = `Y ${op} ${item.a}X ${bStr}`;
+
+        const pos = linearLabelPosition(item, text, padding);
+        if (!pos) return;
+        ({ x, y, align } = pos);
     } else {
         if (item.axis === 'x') {
             x = toScreenX(item.value) + padding;
             y = padding + 20;
         } else {
-            x = padding + 10;
+            // Right side of the screen, so the menu doesn't cover it
+            x = canvas.width - padding;
             y = toScreenY(item.value) - padding;
+            align = 'right';
         }
         text = `${item.axis.toUpperCase()} ${item.operator} ${item.value}`;
     }
 
+    ctx.save();
+    ctx.textAlign = align;
     ctx.fillText(text, x, y);
+    ctx.restore();
+}
+
+// Places the label of Y = aX + b at the point where the line leaves the
+// screen through the right edge; if it doesn't reach the right edge, the
+// top edge, then the bottom edge. Returns null if the line is not visible.
+function linearLabelPosition(item, text, padding) {
+    const { width, height } = canvas;
+    const textWidth = ctx.measureText(text).width;
+    const textHeight = 14;
+
+    // Screen-space line: sy = m * sx + c
+    const m = -item.a; // same slope in screen units, but screen Y points down
+    const c = toScreenY(item.a * toGridX(0) + item.b);
+    const syAt = sx => m * sx + c;
+    const sxAt = sy => (sy - c) / m;
+
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+    // Right edge
+    const yRight = syAt(width);
+    if (yRight >= 0 && yRight <= height) {
+        // Line comes from the left; put text above the line if it rises
+        // toward the right edge, below if it falls.
+        const above = item.a >= 0;
+        let y = above ? yRight - padding : yRight + padding + textHeight;
+        y = clamp(y, padding + textHeight, height - padding);
+        return { x: width - padding, y, align: 'right' };
+    }
+
+    // Horizontal lines always reach the right edge if visible
+    if (m === 0) return null;
+
+    // Places text beside the point where the line crosses a horizontal edge,
+    // on the side the line moves away from, flipping sides if it doesn't fit.
+    const besideLine = (xEdge, y, preferRight) => {
+        const fitsRight = xEdge + padding + textWidth <= width - padding;
+        const fitsLeft = xEdge - padding - textWidth >= padding;
+        const right = preferRight ? (fitsRight || !fitsLeft) : (!fitsLeft && fitsRight);
+        return right
+            ? { x: xEdge + padding, y, align: 'left' }
+            : { x: xEdge - padding, y, align: 'right' };
+    };
+
+    // Top edge: text sits just below it. Going down, a rising line (a > 0)
+    // moves left, so the right side is clear; a falling one moves right.
+    const xTop = sxAt(0);
+    if (xTop >= 0 && xTop <= width) {
+        return besideLine(xTop, padding + textHeight, item.a > 0);
+    }
+
+    // Bottom edge: text sits just above it. Going up, a rising line moves
+    // right, so the left side is clear; a falling one moves left.
+    const xBottom = sxAt(height);
+    if (xBottom >= 0 && xBottom <= width) {
+        return besideLine(xBottom, height - padding, item.a < 0);
+    }
+
+    return null;
 }
 
 function drawShadedRegion() {
