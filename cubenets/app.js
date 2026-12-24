@@ -1,7 +1,28 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-// NETS comes from nets.js (a classic script that sets window.NETS).
+// The 11 nets of a cube, as [x, y] grid squares.
+const NETS = [
+    // 1-4-1 Variants (6)
+    // Base strip vertical: (1,0), (1,1), (1,2), (1,3)
+    { name: "Net 1 (Cross)", layout: [[0, 1], [1, 1], [2, 1], [3, 1], [1, 2], [1, 0]] },
+    { name: "Net 2", layout: [[0, 1], [1, 1], [2, 1], [3, 1], [1, 2], [2, 0]] },
+    { name: "Net 3", layout: [[0, 1], [1, 1], [2, 1], [3, 1], [1, 2], [3, 0]] },
+    { name: "Net 4", layout: [[0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [3, 0]] },
+    { name: "Net 5", layout: [[0, 1], [1, 1], [2, 1], [3, 1], [2, 2], [3, 0]] },
+    { name: "Net 6", layout: [[0, 1], [1, 1], [2, 1], [3, 1], [0, 2], [0, 0]] },
+
+    // 2-3-1 Variants (3)
+    { name: "Net 7 (2-3-1)", layout: [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [3, 2]] },
+    { name: "Net 8 (2-3-1)", layout: [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [2, 2]] },
+    { name: "Net 9 (2-3-1)", layout: [[0, 0], [1, 0], [1, 1], [2, 1], [3, 1], [1, 2]] },
+
+    // 2-2-2 (1)
+    { name: "Net 10 (Stairs)", layout: [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2], [3, 2]] },
+
+    // 3-3 (1)
+    { name: "Net 11 (3-3)", layout: [[0, 0], [1, 0], [2, 0], [2, 1], [3, 1], [4, 1]] }
+];
 
 // Match the look of three.js r147, before color management was turned on by
 // default (r152): treat colors as given and write them out unconverted.
@@ -72,7 +93,7 @@ class App {
     initUI() {
         // Thumbnail generation
         const thumbContainer = document.getElementById('net-thumbnails');
-        window.NETS.forEach((net, index) => {
+        NETS.forEach((net, index) => {
             const div = document.createElement('div');
             div.className = 'net-thumb';
             if (index === 0) div.classList.add('active');
@@ -223,7 +244,7 @@ class App {
         this.slider.value = 0;
 
         // Build Tree
-        const layout = window.NETS[index].layout;
+        const layout = NETS[index].layout;
         const root = this.buildTree(layout);
 
         this.joints = []; // To store references for animation

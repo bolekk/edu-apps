@@ -75,6 +75,7 @@ label {
 }
 
 button {
+    font-family: inherit;
     background: #333;
     color: white;
     border: 1px solid rgba(255, 255, 255, 0.2);
@@ -125,4 +126,33 @@ button.active {
     font-style: italic;
     color: #888;
     line-height: 1.4;
+}
+
+/* Page overrides (moved from index.html) */
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #1a1a1a;
+    color: white;
+}
+
+.home-link {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: #fff;
+    text-decoration: none;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px 12px;
+    border-radius: 4px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.home-link:hover {
+    background: rgba(0, 0, 0, 0.8);
 }

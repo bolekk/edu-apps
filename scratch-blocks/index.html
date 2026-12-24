@@ -6,58 +6,7 @@
 <title>Scratch custom blocks</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <meta name="claude:search" content="An animated explainer of custom blocks (functions) in Scratch. A main script calls a custom draw square block four times in a loop; a highlight follows control as it jumps into the block definition, runs it, returns to the caller and continues, while a sprite draws the squares on a small stage. Bright blue, orange and pink, block-style classroom visual.">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1830);--ink:light-dark(#1b2240,#eef1fb);--soft:light-dark(#6a7294,#a2abcb);
---band:light-dark(#4c97ff,#1d3a78);--panel:light-dark(#eef4ff,#17244a);--line:light-dark(#a9c6f8,#3d5e9e);
---my:#ff6680;--myd:#e64d68;--ctl:#ffab19;--ev:#ffbf00;--mo:#4c97ff;--pen:#0fbd8c;--ret:#ff8c1a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(22px,3.5vw,48px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-header{background:var(--band);color:#fff}
-.home{display:inline-block;color:#fff;font-weight:800;text-decoration:none;opacity:.85;margin-bottom:10px;padding-block:6px}.home:hover{opacity:1;text-decoration:underline}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0;font-weight:900}
-header p{margin:10px 0 0;font-size:18px;font-weight:700;max-width:60ch}
-.sc{background:var(--panel);border-radius:20px;padding:clamp(18px,3vw,36px) clamp(18px,4vw,48px);position:relative}
-.lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-h2{font-size:15px;font-weight:900;color:var(--soft);margin:0 0 12px}
-.scr{display:flex;flex-direction:column;align-items:flex-start;gap:3px;position:relative;z-index:3}
-.b{color:#fff;font-weight:800;font-size:clamp(14px,1.6vw,17px);padding:8px 14px;border-radius:7px;border-bottom:3px solid rgb(0 0 0/.18);white-space:nowrap;transition:transform .2s,box-shadow .2s;position:relative}
-.ev{background:var(--ev);color:#1b2240;border-radius:16px 16px 7px 7px}
-.pn{background:var(--pen)}.ct{background:var(--ctl)}.mo{background:var(--mo)}
-.my{background:var(--my)}
-.def{background:var(--my);border-radius:16px 16px 7px 7px;padding-block:12px}
-.def i{font-style:normal;background:var(--myd);border-radius:6px;padding:2px 8px;margin-left:4px}
-.c{border-left:14px solid var(--ctl);padding:3px 0 3px 4px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin-top:-3px}
-.c.cap{border:0;height:12px;width:60px;background:var(--ctl);border-radius:0 0 7px 7px;padding:0;margin-top:-3px}
-.end{color:var(--soft);font-weight:800;font-size:14px;border:2px dashed var(--line);border-radius:999px;padding:4px 12px;margin-top:8px;transition:box-shadow .2s,color .2s}
-.on{transform:scale(1.06);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
-.end.on{color:var(--ink);border-color:var(--ret);transform:none}
-.bm{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);background:var(--ret);color:#fff;font-size:13px;font-weight:900;border-radius:999px;padding:2px 10px;opacity:0;transition:opacity .25s;white-space:nowrap}
-.bm.show{opacity:1}
-#ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}
-#ov path{fill:none;stroke-width:3;opacity:.25;transition:opacity .25s,stroke-width .25s}
-#ov .j{stroke:var(--my)}#ov .r{stroke:var(--ret);stroke-dasharray:7 6}
-#ov path.hot{opacity:1;stroke-width:5}
-#ov text{font:900 14px Nunito,sans-serif;opacity:.4;transition:opacity .25s}
-#ov text.hot{opacity:1}
-.stage{background:#fff;border:3px solid var(--line);border-radius:14px;aspect-ratio:4/3;width:100%;display:block}
-.cnt{display:flex;gap:8px;margin-top:14px;justify-content:center}
-.cnt span{width:44px;height:44px;border-radius:10px;border:2px dashed var(--line);display:grid;place-items:center;font-weight:900;font-size:20px;color:var(--soft);transition:background .25s,color .25s}
-.cnt span.done{background:var(--my);border:0;color:#fff}
-.cnt span.now{border:3px solid var(--my);color:var(--ink)}
-.cnl{text-align:center;color:var(--soft);font-weight:800;font-size:14px;margin-top:6px}
-#cap{min-height:2.6em;margin:24px 0 0;text-align:center;font-weight:800;font-size:clamp(17px,2vw,20px)}
-.ctl{display:flex;justify-content:center;gap:12px;margin-top:20px}
-button{font:inherit;font-weight:800;cursor:pointer;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:8px 20px;min-height:44px}
-button:focus-visible{outline:3px solid var(--my);outline-offset:2px}
-@media(max-width:900px){.lay{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stg{grid-column:1/-1;max-width:420px;justify-self:center;width:100%}}
-@media(max-width:560px){.lay{grid-template-columns:minmax(0,1fr)}.sc{padding-right:64px}}
-@media(prefers-reduced-motion:reduce){.b,.end,#ov path,#ov text,.bm,.cnt span{transition:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="band"><div class="wrap">
@@ -118,88 +67,6 @@ button:focus-visible{outline:3px solid var(--my);outline-offset:2px}
 <div class="ctl"><button id="pp" aria-pressed="false">Pause</button><button id="rs">Restart</button></div>
 </div></main>
 
-<script>
-{
-const $=id=>document.getElementById(id);
-const still=matchMedia('(prefers-reduced-motion: reduce)');
-$('cnt').innerHTML=[1,2,3,4].map(n=>`<span id="n${n}">${n}</span>`).join('');
-
-// arrows between the call block and the definition
-function arrows(){
- const s=$('sc').getBoundingClientRect(),r=id=>{const b=$(id).getBoundingClientRect();return{l:b.left-s.left,r:b.right-s.left,t:b.top-s.top,b:b.bottom-s.top,m:(b.top+b.bottom)/2-s.top}};
- const a=r('m3'),d=r('d0'),e=r('dE'),bmw=$('bm').offsetWidth+16;
- const ax=a.r+bmw;
- if(d.l>a.r){
-  const jy=a.m-8,ry=a.m+8;
-  $('pj').setAttribute('d',`M${ax} ${jy} C${ax+50} ${jy} ${d.l-60} ${d.m} ${d.l-6} ${d.m}`);
-  $('pr').setAttribute('d',`M${e.l-6} ${e.m} C${e.l-70} ${e.m} ${ax+60} ${ry} ${ax+4} ${ry}`);
-  $('tj').setAttribute('x',(ax+d.l)/2-14);$('tj').setAttribute('y',Math.min(jy,d.m)-6);
-  $('tr').setAttribute('x',(ax+e.l)/2-24);$('tr').setAttribute('y',Math.max(ry,e.m)+20);
- }else{
-  const x=Math.max(ax,d.r,e.r)+20,x2=x+22;
-  $('pj').setAttribute('d',`M${ax} ${a.m-8} C${x} ${a.m-8} ${x} ${d.m} ${d.r+6} ${d.m}`);
-  $('pr').setAttribute('d',`M${e.r+6} ${e.m} C${x2} ${e.m} ${x2} ${a.m+8} ${ax+4} ${a.m+8}`);
-  $('tj').setAttribute('x',x-30);$('tj').setAttribute('y',(a.m+d.m)/2);
-  $('tr').setAttribute('x',x-10);$('tr').setAttribute('y',(a.m+e.m)/2+30);
- }
-}
-const ro=new ResizeObserver(arrows);ro.observe($('sc'));
-document.fonts?.ready.then(arrows);
-
-// sprite and pen
-let sp={x:0,y:0,dir:90},pen=false;
-const place=()=>$('spr').setAttribute('transform',`translate(${sp.x} ${-sp.y}) rotate(${sp.dir-90})`);
-function tween(ms,f){return new Promise(ok=>{if(still.matches){f(1);return ok()}const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/ms);f(k);k<1?requestAnimationFrame(tick):ok()};requestAnimationFrame(tick)})}
-function move(n,ms){
- const x0=sp.x,y0=sp.y,a=sp.dir*Math.PI/180,x1=x0+Math.sin(a)*n,y1=y0+Math.cos(a)*n;
- let ln=null;
- if(pen){ln=document.createElementNS('http://www.w3.org/2000/svg','line');ln.setAttribute('x1',x0);ln.setAttribute('y1',-y0);$('ink').appendChild(ln)}
- return tween(ms,k=>{sp.x=x0+(x1-x0)*k;sp.y=y0+(y1-y0)*k;if(ln){ln.setAttribute('x2',sp.x);ln.setAttribute('y2',-sp.y)}place()});
-}
-function turn(d,ms){const d0=sp.dir;return tween(ms,k=>{sp.dir=d0+d*k;place()})}
-
-// the program, as a list of steps
-const S=[],add=(b,t,cap,f)=>S.push({b,t,cap,f});
-const hot=(id,on)=>{$(id).classList.toggle('hot',on)};
-add('m0',1000,'Green flag clicked. The main script starts.');
-add('m1',900,'Pen down, so the sprite draws as it moves.',()=>{pen=true});
-for(let i=1;i<=4;i++){
- add('m2',800,`Repeat: round ${i} of 4.`,()=>{$('n'+i).classList.add('now')});
- add('m3',1200,`Call draw square. Remember this spot and jump inside.`,()=>{$('bm').classList.add('show');hot('pj',1);hot('tj',1)});
- add('d0',800,`Now inside draw square, call ${i} of 4.`,()=>{hot('pj',0);hot('tj',0)});
- add('d1',500,'Repeat 4 times, one for each side.');
- for(let j=1;j<=4;j++){
-  add('d2',600,`Move 60 steps: side ${j} of the square.`,()=>move(60,450));
-  add('d3',450,`Turn 90 degrees.`,()=>turn(90,300));
- }
- add('dE',1300,'End of draw square. Return to the spot it was called from.',()=>{hot('pr',1);hot('tr',1)});
- add('m3',800,'Back in the main script, right after the call.',()=>{hot('pr',0);hot('tr',0);$('bm').classList.remove('show');const n=$('n'+i);n.classList.remove('now');n.classList.add('done')});
- add('m4',900,i<4?'Turn 90 degrees, ready for the next call.':'Turn 90 degrees. The loop is finished.',()=>turn(90,400));
-}
-add(null,4000,'Done: one custom block, called 4 times, drew 4 squares.');
-
-let k=0,on=true,T;
-function reset(){
- k=0;pen=false;sp={x:0,y:0,dir:90};place();$('ink').innerHTML='';
- document.querySelectorAll('.on,.hot').forEach(e=>e.classList.remove('on','hot'));
- $('bm').classList.remove('show');for(let n=1;n<=4;n++)$('n'+n).className='';
- $('cap').innerHTML='&nbsp;';
-}
-function step(){
- if(!on)return;
- if(k>=S.length){reset();T=setTimeout(step,800);return}
- const s=S[k++];
- document.querySelectorAll('.scr .on').forEach(e=>e.classList.remove('on'));
- if(s.b)$(s.b).classList.add('on');
- $('cap').textContent=s.cap;
- s.f&&s.f();
- T=setTimeout(step,s.t);
-}
-const run=()=>{clearTimeout(T);if(on)T=setTimeout(step,300)};
-$('pp').addEventListener('click',()=>{on=!on;$('pp').textContent=on?'Pause':'Play';$('pp').setAttribute('aria-pressed',String(!on));run()});
-$('rs').addEventListener('click',()=>{reset();on=true;$('pp').textContent='Pause';$('pp').setAttribute('aria-pressed','false');run()});
-place();setTimeout(run,600);
-}
-</script>
+<script src="app.js"></script>
 </body>
 </html>

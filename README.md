@@ -15,7 +15,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ```
 index.html          menu
-<app>/              one folder per app: index.html, app.js (or script.js), style.css
+<app>/              one folder per app: index.html, app.js, style.css
 fonts/              shared, self-hosted fonts (fonts.css + woff2 files)
 vendor/three/       vendored three.js, used by the 3D apps
 ```
